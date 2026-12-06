@@ -15,5 +15,5 @@ model_name: ???
 hparams: ???
 
 metadata:
-  run_name: "ATTENTION HEATMAPS, PREDICTION TABLE: ${model_name} ${hparams} ${data.dataset.name}"
-  description: "ATTENTION HEATMAPS, PREDICTIONS TABLE: ${model_name} ${hparams} ${data.dataset.name}"
+  run_name: "EVAL: ${model_name} ${hparams} ${data.dataset.name}"
+  description: "EVAL: ${model_name} ${hparams} ${data.dataset.name}"

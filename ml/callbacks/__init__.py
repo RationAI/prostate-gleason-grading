@@ -1,3 +1,4 @@
+from ml.callbacks.abmil_prediction_table_callback import ABMILPredictionsTableCallback
 from ml.callbacks.acmil_attention_heatmaps import ACMILAttentionHeatmapCallback
 from ml.callbacks.acmil_prediction_table_callback import ACMILPredictionsTableCallback
 from ml.callbacks.aggregation_callback import AggregationCallback
@@ -11,6 +12,7 @@ from ml.callbacks.prediction_table_callback import PredictionTableCallback
 
 
 __all__ = [
+    "ABMILPredictionsTableCallback",
     "ACMILAttentionHeatmapCallback",
     "ACMILPredictionsTableCallback",
     "AggregationCallback",
