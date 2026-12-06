@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
 from lightning import LightningModule, Trainer
@@ -46,8 +47,7 @@ class PredictionTableCallback(MultiloaderLifecycle):
 
         datamodule: SamplesDataModule = cast("Any", trainer).datamodule
         dataset = datamodule.predict.datasets[dataloader_idx]
-        self.slide = cast("TileDataset[Any, Any]", dataset).slide["stem"]
-
+        self.slide = Path(cast("TileDataset[Any, Any]", dataset).slide["path"]).stem
         self.table = {
             "slide": [],
             "x": [],
