@@ -1,6 +1,5 @@
 from typing import TYPE_CHECKING, Any, cast
 
-import torch
 from lightning import LightningModule, Trainer
 from rationai.mlkit.lightning.callbacks import MultiloaderLifecycle
 from rationai.mlkit.lightning.loggers import MLFlowLogger
@@ -60,16 +59,16 @@ class PredictionTableCallback(MultiloaderLifecycle):
         self,
         trainer: Trainer,
         pl_module: LightningModule,
-        outputs: torch.Tensor,
+        outputs: dict[str, Any],
         batch: UnlabeledSampleBatch,
         batch_idx: int,
         dataloader_idx: int = 0,
     ) -> None:
 
-        _, metadata = batch
+        metadata = outputs["metadata"]
         x = metadata["x"].tolist()
         y = metadata["y"].tolist()
-        probs = outputs.detach().cpu()
+        probs = outputs["prob"].detach().cpu()
         batch_size = len(probs)
 
         assert batch_size == len(x) and batch_size == len(y)
