@@ -5,9 +5,15 @@ defaults:
   - /experiment/training_and_evaluation/virchow2/model/TL: lbfgs_final
   - /callbacks/aggregation_callback
   - /callbacks/aggregators/binary/mean_pool_max@callbacks.aggregation.aggregators.binary
-  - /callbacks/aggregators/gleason/argmax_classify@callbacks.aggregation.aggregators.argmax_classify
-  - /callbacks/aggregators/gleason/pattern_sum@callbacks.aggregation.aggregators.pattern_sum
-  - /callbacks/aggregators/gleason/tumor_weighted_pattern_sum@callbacks.aggregation.aggregators.tumor_weighted_pattern_sum
+  - /callbacks/aggregators/gleason/argmax_classify@callbacks.aggregation.aggregators.argmax_classify_01
+  - /callbacks/aggregators/gleason/pattern_sum@callbacks.aggregation.aggregators.pattern_sum_01
+  - /callbacks/aggregators/gleason/tumor_weighted_pattern_sum@callbacks.aggregation.aggregators.tumor_weighted_pattern_sum_01
+  - /callbacks/aggregators/gleason/argmax_classify@callbacks.aggregation.aggregators.argmax_classify_005
+  - /callbacks/aggregators/gleason/pattern_sum@callbacks.aggregation.aggregators.pattern_sum_005
+  - /callbacks/aggregators/gleason/tumor_weighted_pattern_sum@callbacks.aggregation.aggregators.tumor_weighted_pattern_sum_005
+  - /callbacks/aggregators/gleason/argmax_classify@callbacks.aggregation.aggregators.argmax_classify_0025
+  - /callbacks/aggregators/gleason/pattern_sum@callbacks.aggregation.aggregators.pattern_sum_0025
+  - /callbacks/aggregators/gleason/tumor_weighted_pattern_sum@callbacks.aggregation.aggregators.tumor_weighted_pattern_sum_0025
   - override /datamodule/labels_maps: binary
   - _self_
 
@@ -17,12 +23,30 @@ callbacks:
       binary:
         prediction_threshold: 0.85340
         kernel_size: 4
-      argmax_classify:
+      argmax_classify_0025:
         kernel_size: 4
-      pattern_sum:
+        noise_eps: 0.0025
+      pattern_sum_0025:
         kernel_size: 4
-      tumor_weighted_pattern_sum:
+        noise_eps: 0.0025
+      tumor_weighted_pattern_sum_0025:
         kernel_size: 4
+        noise_eps: 0.0025
+      argmax_classify_005:
+        kernel_size: 4
+      pattern_sum_005:
+        kernel_size: 4
+      tumor_weighted_pattern_sum_005:
+        kernel_size: 4
+      argmax_classify_01:
+        kernel_size: 4
+        noise_eps: 0.01
+      pattern_sum_01:
+        kernel_size: 4
+        noise_eps: 0.01
+      tumor_weighted_pattern_sum_01:
+        kernel_size: 4
+        noise_eps: 0.01
 
 mode: test
 
