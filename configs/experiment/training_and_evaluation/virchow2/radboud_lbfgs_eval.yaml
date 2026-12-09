@@ -17,6 +17,7 @@ callbacks:
         kernel_size: 2
       gleason:
         kernel_size: 2
+        noise_eps: 0.01
 
 mode: test
 
