@@ -8,8 +8,8 @@ A machine learning framework for automated prostate cancer detection and Gleason
 * **Multiple Instance Learning (MIL) & Tile-Level Modeling:**
   * **ABMIL** (Attention-Based Multiple Instance Learning)
   * **ACMIL** (Attention-Challenging Multiple Instance Learning)
-  * **Tile-Level Classification** with configurable optimizers (`AdamW`, `L-BFGS`) and custom slide-level aggregators (e.g., max pooling, top-$k$ pooling, pattern sum, tumor-weighted pattern sum).
-* **Comprehensive Preprocessing Pipeline:** End-to-end utilities for dataset preparation, Gleason pattern mask extraction, quality control filtering, embedding computation, and stratified dataset splitting.
+  * **Tile-Level Classification** with configurable optimizers (`AdamW`, `L-BFGS`) and custom slide-level aggregators (e.g., max pooling, top-k pooling, pattern sum, tumor-weighted pattern sum).
+* **Data Preprocessing:** Utilities for dataset preparation, Gleason pattern mask extraction, quality control filtering, embedding computation, and stratified dataset splitting.
 * **Interpretability & Visualization:** Built-in callbacks to generate spatial probability heatmaps, attention maps, classification masks, and detailed prediction tables.
 * **Modular Configuration & Tracking:** Powered by **Hydra** for composable experiment configurations and **MLflow** for experiment tracking.
 
@@ -23,7 +23,7 @@ prostate-gleason-grading/
 │   ├── callbacks/            # Aggregators, heatmaps, checkpointing, and prediction tables
 │   ├── data/                 # Dataset definitions (e.g., MMCI, Radboud)
 │   ├── datamodule/           # PyTorch Lightning DataModules, samplers, and label mappings
-│   ├── experiment/           # Pre-configured training, and evaluation runs
+│   ├── experiment/           # Pre-configured training and evaluation runs
 │   ├── hydra/                # Hydra runtime and logging settings
 │   ├── logger/               # MLflow logger configuration
 │   ├── model/                # Model architectures (ABMIL, ACMIL, tile classifiers)
@@ -55,7 +55,6 @@ This project uses [`uv`](https://github.com/astral-sh/uv) for fast and reproduci
    ```bash
    uv sync
    ```
-   *(Alternatively, activate your virtual environment and install via `pip install -e .`)*
 
 ---
 
@@ -77,9 +76,6 @@ uv run python -m preprocessing.split_dataset
 Use the `ml` module to launch training or evaluation experiments defined under `configs/experiment/training_and_evaluation/`:
 
 ```bash
-# Train a model using the default configuration
-uv run python -m ml
-
 # Run a specific experiment (e.g., Virchow2 training)
 uv run python -m ml experiment=training_and_evaluation/virchow2/train
 
