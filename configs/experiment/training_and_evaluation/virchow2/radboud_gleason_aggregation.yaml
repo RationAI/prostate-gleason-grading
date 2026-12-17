@@ -49,7 +49,7 @@ callbacks:
 
 mode: test
 
-checkpoint: "mlflow-artifacts:/73/c9c86f1ed6844cf791c2e6b6eaf74ece/artifacts/checkpoints/last/checkpoint.ckpt"
+checkpoint: # ...
 
 model:
   weight_decay: 0.0

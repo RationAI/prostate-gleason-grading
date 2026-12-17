@@ -26,7 +26,7 @@ validation_fold: null
 model:
   weight_decay: 0.0
 
-checkpoint: "mlflow-artifacts:/73/b7fc4b2270e04b6db524d5f16c1f96de/artifacts/checkpoints/last/checkpoint.ckpt"
+checkpoint: # ...
 
 metadata:
   run_name: "EVAL: ${model_name} ${data.dataset.name}"
