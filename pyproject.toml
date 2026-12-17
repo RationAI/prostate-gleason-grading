@@ -1,7 +1,7 @@
 [project]
-name = "project-name"
+name = "prostate-gleason-grading"
 version = "0.1.0"
-authors = []
+authors = ["Marcel Krkoš"]
 requires-python = ">=3.12,<3.14"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -17,6 +17,7 @@ dependencies = [
     "rationai-mlkit>=0.4.1",
     "rationai-masks",
     "deprecated>=3.0.1",
+    "report-fast[mlflow]",
 ]
 
 [project.optional-dependencies]
@@ -30,6 +31,7 @@ report = { git = "https://gitlab.ics.muni.cz/rationai/digital-pathology/tools/re
 rationai-mlkit = { git = "https://github.com/RationAI/mlkit.git" }
 rationai-sdk = { git = "https://github.com/RationAI/rationai-sdk-python.git" }
 rationai-masks = { git = "https://gitlab.ics.muni.cz/rationai/digital-pathology/libraries/masks.git" }
+report-fast = { git = "https://github.com/RationAI/reporting.git" }
 
 [dependency-groups]
 dev = [
