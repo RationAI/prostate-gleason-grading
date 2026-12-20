@@ -1,0 +1,19 @@
+# @package _global_
+
+defaults:
+  - /experiment/training_and_evaluation/virchow2/data: ???
+  - /experiment/training_and_evaluation/virchow2/model: ???
+  - _self_
+
+model_name: ???
+hparams: ???
+
+checkpoint: ???
+
+data:
+  dataset:
+    name: ???
+
+metadata:
+  run_name: "DEPLOYMENT: ${model_name} ${hparams} ${data.dataset.name}"
+  description: "DEPLOYMENT: ${model_name} ${hparams} ${data.dataset.name}"

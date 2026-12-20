@@ -1,0 +1,8 @@
+defaults:
+  - base
+  - _self_
+  - /experiment/deployment: ???
+
+model: {}
+checkpoint: ???
+onnx_name: ???

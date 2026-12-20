@@ -1,0 +1,14 @@
+# @package _global_
+
+defaults:
+  - /experiment/deployment/virchow2/base
+  - override /experiment/training_and_evaluation/virchow2/data: TL/mmci2k
+  - override /experiment/training_and_evaluation/virchow2/model: TL/lbfgs_final
+  - _self_
+
+model:
+  weight_decay: 0
+
+checkpoint: "mlflow-artifacts:/73/b7fc4b2270e04b6db524d5f16c1f96de/artifacts/checkpoints/last/checkpoint.ckpt"
+
+onnx_name: "Virchow2LinearProbeMMCI2k"
