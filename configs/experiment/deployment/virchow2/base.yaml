@@ -10,10 +10,12 @@ hparams: ???
 
 checkpoint: ???
 
+channel: null
+
 data:
   dataset:
     name: ???
 
 metadata:
-  run_name: "DEPLOYMENT: ${model_name} ${hparams} ${data.dataset.name}"
-  description: "DEPLOYMENT: ${model_name} ${hparams} ${data.dataset.name}"
+  run_name: "DEPLOYMENT: ${model_name} channel=${channel} ${hparams} ${data.dataset.name}"
+  description: "DEPLOYMENT: ${model_name} channel=${channel} ${hparams} ${data.dataset.name}"

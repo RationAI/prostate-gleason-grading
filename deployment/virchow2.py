@@ -13,14 +13,18 @@ from rationai.mlkit.lightning.loggers import MLFlowLogger
 
 
 class Virchow2Model(torch.nn.Module):
-    def __init__(self, model: torch.nn.Module) -> None:
+    def __init__(self, model: torch.nn.Module, channel: int | None) -> None:
         super().__init__()
         self.model = model
+        self.channel = channel
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         embedding = x.reshape(x.shape[0], -1)  # [B, 2, 1280] -> [B, 2560]
         logits = self.model(embedding)
-        return torch.softmax(logits, dim=1)
+        probs = torch.softmax(logits, dim=1)
+        if self.channel is None:
+            return probs
+        return probs[:, self.channel].unsqueeze(1)
 
 
 def test_batching(model: Virchow2Model, onnx_path: str) -> None:
@@ -43,7 +47,7 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
     model.load_state_dict(ckpt["state_dict"])
     model.eval()
 
-    model_wrapper = Virchow2Model(model)
+    model_wrapper = Virchow2Model(model, config.channel)
 
     # batch size, num tokens (cls, patch mean), token dims
     input_example = torch.randn(2, 2, 1280, dtype=torch.float32)
